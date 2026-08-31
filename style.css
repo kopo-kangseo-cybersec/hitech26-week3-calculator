@@ -1,0 +1,119 @@
+/* 전역 스타일 및 초기화 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* 계산기 본체 컨테이너 */
+.calculator {
+    background-color: #ffffff;
+    width: 320px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 디스플레이 영역 */
+.display {
+    background-color: #22252a;
+    color: #ffffff;
+    padding: 20px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    min-height: 100px;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+
+.previous-operand {
+    font-size: 0.9rem;
+    color: #8a8d93;
+    min-height: 1.2rem;
+}
+
+.current-operand {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+/* 버튼 그리드 영역 */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 1px;
+    background-color: #e5e7eb; /* 그리드 선 색상 효과 */
+    padding: 1px;
+}
+
+/* 버튼 기본 스타일 */
+.btn {
+    background-color: #f8fafc;
+    border: none;
+    outline: none;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* 버튼 종류별 디자인 */
+.btn.number {
+    background-color: #ffffff;
+}
+
+.btn.number:hover {
+    background-color: #f1f5f9;
+}
+
+.btn.operator {
+    background-color: #f1f5f9;
+    color: #f97316;
+    font-weight: 600;
+}
+
+.btn.operator:hover {
+    background-color: #e2e8f0;
+}
+
+.btn.action {
+    background-color: #fee2e2;
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.btn.action:hover {
+    background-color: #fecaca;
+}
+
+.btn.equals {
+    background-color: #3b82f6;
+    color: #ffffff;
+    grid-row: span 2; /* 2칸을 차지하도록 설정 */
+}
+
+.btn.equals:hover {
+    background-color: #2563eb;
+}
+
+/* 0 버튼 스타일 (그리드 정렬 맞춤) */
+.btn.zero {
+    grid-column: span 3;
+}

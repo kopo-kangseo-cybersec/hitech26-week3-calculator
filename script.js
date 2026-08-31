@@ -17,10 +17,30 @@ function appendNumber(number) {
   updateDisplay();
 }
 
+function appendDot() {
+  if (shouldResetDisplay) {
+    currentInput = "0.";
+    shouldResetDisplay = false;
+    updateDisplay();
+    return;
+  }
+
+  // 현재 입력 중인 마지막 수식 단위에서 이미 소수점이 있는지 확인
+  const parts = currentInput.split(/[+\-*/]/);
+  const lastPart = parts[parts.length - 1];
+
+  if (!lastPart.includes(".")) {
+    currentInput += ".";
+    updateDisplay();
+  }
+}
+
 function appendOperator(operator) {
   const lastChar = currentInput.slice(-1);
 
   if (["+", "-", "*", "/"].includes(lastChar)) {
+    currentInput = currentInput.slice(0, -1) + operator;
+  } else if (lastChar === ".") {
     currentInput = currentInput.slice(0, -1) + operator;
   } else {
     currentInput += operator;
@@ -39,7 +59,6 @@ function calculate() {
   try {
     const sanitizedInput = currentInput.replace(/[^0-9+\-*/.]/g, "");
     
-    // Function 생성자를 통한 안전한 사칙연산 계산
     const result = new Function(`return ${sanitizedInput}`)();
 
     if (!isFinite(result)) {
